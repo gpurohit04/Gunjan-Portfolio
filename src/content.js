@@ -6,7 +6,7 @@ export const person = {
   role: 'DevOps · SRE · Cloud engineering',
   school: 'M.S. Software Engineering, Arizona State University',
   graduation: 'May 2027',
-  availability: 'Summer 2027 internships / full-time from 2027',
+  availability: 'Full-time roles from June 2027',
   location: 'Tempe, AZ',
   email: 'purohitgunjan666@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gunjan-purohit-42115b306',
@@ -16,7 +16,6 @@ export const person = {
 
 export const intro = [
   'I work on the parts of a system that keep it up: queues that absorb a burst, fleets that size themselves from load, pipelines that test and deploy every change, and alerts that fire only when someone needs to act.',
-  'My rule of thumb: if a step can fail, it gets a check; if a check repeats, it gets automated.',
 ];
 
 export const caseStudies = [
@@ -30,6 +29,8 @@ export const caseStudies = [
       ['Team', '4 engineers'],
       ['Ships to', 'Vercel, via GitHub Actions CI'],
     ],
+    // TODO: add the GitHub URL here as repo: 'https://github.com/...' to replace "Code available on request".
+    repo: null,
     problemShort: 'Recruiters read every resume by hand against the job description: slow, and two reviewers scored the same person differently.',
     problem:
       'Recruiters were screening resumes by hand: open the email, download the file, read it against the job description, copy details into a sheet. It was slow, and two people would score the same candidate differently. We wanted intake to run on its own and hand recruiters a consistent, structured view of every applicant.',
@@ -59,7 +60,7 @@ export const caseStudies = [
     resultsNote: 'The test suite runs in GitHub Actions CI, and the app deploys to Vercel.',
     screenshot: {
       src: '/hiring-dashboard.png',
-      alt: 'Recruiter dashboard listing seeded, fictional candidates with match scores and status',
+      alt: 'Recruiter dashboard listing seeded demo candidates with scores and status',
       caption: 'Recruiter dashboard. All candidate data shown is fake, seeded for the demo.',
     },
     stack: ['n8n', 'IMAP', 'Supabase Storage', 'Gemini (structured JSON)', 'Next.js', 'GitHub Actions', 'Vercel'],
@@ -73,6 +74,9 @@ export const caseStudies = [
       ['Scope', 'Design and build, end to end'],
       ['Load', 'Course auto-grader traffic'],
     ],
+    // TODO: add the GitHub URL here as repo: 'https://github.com/...' to replace "Code available on request".
+    repo: null,
+    storyLabel: 'Read the full story: scaling on queue depth instead of CPU',
     problemShort: 'Recognition is slow per request and traffic arrives in bursts, so the service had to accept everything at once and scale to finish it.',
     problem:
       'Image recognition is slow per request, and traffic arrives in bursts. A web server doing the work inline either drops requests at the peak or pays for idle machines the rest of the time. The service had to accept every request immediately and finish them as fast as capacity allowed.',
@@ -96,6 +100,9 @@ export const caseStudies = [
     summary:
       'Face detection runs on the edge device; only the faces go to the cloud for recognition, which cuts cloud work and keeps responses under 1.5 seconds.',
     meta: [['Scope', 'Edge and cloud, end to end']],
+    // TODO: add the GitHub URL here as repo: 'https://github.com/...' to replace "Code available on request".
+    repo: null,
+    storyLabel: 'Read the full story: what runs on the edge and what runs in the cloud',
     problemShort: 'Streaming every camera frame to the cloud is slow and expensive when most frames have no face in them.',
     problem:
       'Sending every video frame to the cloud is expensive and slow, and most frames don’t contain anything worth recognising. The pipeline needed to do the cheap filtering close to the camera and reserve cloud compute for the frames that matter, while staying reliable under concurrent load.',
@@ -124,6 +131,7 @@ export const caseStudies = [
       ['Code', 'github.com/viraj091/G3_SER515_Agile_Avengers'],
     ],
     repo: 'https://github.com/viraj091/G3_SER515_Agile_Avengers',
+    storyLabel: 'Read the full story: backlog, planning and role-based permissions',
     // No metric for this one: the headline slot states the role instead.
     role: 'I turned the requirements into a prioritised backlog and led sprint planning with Planning Poker and value scoring.',
     roleShort: 'Led backlog and sprint planning',
@@ -145,16 +153,14 @@ export const caseStudies = [
 ];
 
 export const work = {
-  when: 'May – Jun 2024',
-  what: 'AI & Machine Learning Intern',
-  where: 'YBI Foundation, remote',
-  metrics: [
-    ['40%', 'higher pipeline throughput'],
-    ['15+ h', 'of manual checking automated away each week'],
-    ['92%', 'test accuracy, cross-validated baselines'],
-    ['10,000+', 'records processed and validated'],
+  when: 'Aug 2026 – Present',
+  what: 'Web Operations Assistant (Student)',
+  where: 'Power Systems Engineering Research Center (PSERC), Arizona State University',
+  points: [
+    'Maintain a public WordPress site hosted on WP Engine and a members-only SharePoint Online site, publishing changes through a draft, review and publish process; diagnosed host-level caching that delayed updates.',
+    'Audited SharePoint permission groups and platform limits, including list view thresholds and external upload restrictions, and delivered a prioritized work plan with effort estimates.',
+    'Automated document generation and email drafting with Google Apps Script, with per-row status tracking so reruns skip completed work; used for 260+ recipients.',
   ],
-  note: 'Python, Pandas and NumPy. Notebooks were versioned and outputs structured, so every run could be reproduced and audited.',
 };
 
 export const education = [
@@ -172,10 +178,17 @@ export const education = [
   },
 ];
 
+// [label, text, optional link]
 export const skills = [
-  ['Cloud', 'AWS: EC2, S3, SQS, Lambda, IAM, ECR, IoT Core, IoT Greengrass. Supabase, Vercel.'],
-  ['Delivery', 'Docker, Git, GitHub Actions, CI/CD, automated testing, structured logging.'],
+  ['Cloud', 'AWS EC2, S3, SQS, Lambda, IAM, ECR, IoT Core, IoT Greengrass. Supabase, Vercel.'],
+  ['Delivery', 'Docker, Git, GitHub Actions, CI/CD, automated testing.'],
   ['Automation', 'n8n workflows, IMAP intake, health checks and alerting.'],
   ['Systems', 'Linux, systemd, MQTT, queue-based and event-driven design.'],
   ['Languages', 'Python, Java, SQL. Pandas and NumPy for data work.'],
+  ['Web platforms', 'WordPress, SharePoint Online.'],
+  [
+    'Certifications',
+    'AWS Certified Cloud Practitioner',
+    'https://www.credly.com/badges/e7ce219c-62d9-4442-9b53-fb0856304417/public_url',
+  ],
 ];

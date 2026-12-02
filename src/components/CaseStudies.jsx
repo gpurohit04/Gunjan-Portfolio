@@ -84,7 +84,7 @@ function Story({ cs }) {
     <details className="cs-story">
       <summary>
         <span className="cs-story__open">
-          Read the full story{count ? `: ${count} things that broke, and how I fixed them` : ''}
+          {cs.storyLabel || `Read the full story${count ? `: ${count} things that broke, and how I fixed them` : ''}`}
         </span>
         <span className="cs-story__close">Close the story</span>
       </summary>
@@ -118,6 +118,18 @@ function Story({ cs }) {
   );
 }
 
+// "Read the code" when the repo is public; otherwise a plain line in the same button style.
+function CodeLink({ repo }) {
+  if (repo) {
+    return (
+      <a className="btn" href={repo} target="_blank" rel="noreferrer">
+        Read the code ↗
+      </a>
+    );
+  }
+  return <p className="btn cs-code-note">Code available on request</p>;
+}
+
 function CaseStudy({ cs, fig, dark }) {
   const kicker = cs.meta.filter(([k]) => KICKER_KEYS.includes(k)).map(([, v]) => v);
   const [headline, ...rest] = cs.results || [];
@@ -146,6 +158,8 @@ function CaseStudy({ cs, fig, dark }) {
                     <span className="cs-minor__label">{k}</span>
                   </p>
                 ))}
+                {/* TODO: set `repo` for this project in content.js to swap this line for a "Read the code ↗" link. */}
+                <CodeLink repo={cs.repo} />
               </>
             ) : (
               <>
@@ -155,11 +169,7 @@ function CaseStudy({ cs, fig, dark }) {
                     <span className="cs-role__text">{cs.role}</span>
                   </p>
                 )}
-                {cs.repo && (
-                  <a className="btn" href={cs.repo} target="_blank" rel="noreferrer">
-                    Read the code ↗
-                  </a>
-                )}
+                <CodeLink repo={cs.repo} />
               </>
             )}
           </div>

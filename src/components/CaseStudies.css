@@ -265,6 +265,7 @@
   content: '+';
   display: inline-grid;
   place-items: center;
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   border: 1px solid currentColor;
@@ -358,6 +359,15 @@
   line-height: 1.4;
   letter-spacing: -0.01em;
   max-width: 30ch;
+}
+
+/* Same shape as the "Read the code" button, but not a link: no hover, quieter border */
+.cs-code-note,
+.cs-code-note:hover {
+  cursor: default;
+  background: transparent;
+  color: var(--ink-2);
+  border-color: var(--rule-strong);
 }
 
 .wi-metric__role {
