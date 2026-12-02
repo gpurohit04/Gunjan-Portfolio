@@ -18,15 +18,11 @@ export function Experience() {
               {work.where} <span className="data xp-when">· {work.when}</span>
             </p>
           </header>
-          <dl className="xp-metrics">
-            {work.metrics.map(([v, k]) => (
-              <div key={k}>
-                <dt>{v}</dt>
-                <dd>{k}</dd>
-              </div>
+          <ul className="prose xp-points">
+            {work.points.map((p) => (
+              <li key={p.slice(0, 24)}>{p}</li>
             ))}
-          </dl>
-          <p className="prose xp-note">{work.note}</p>
+          </ul>
         </article>
 
         <div className="xp-edu" data-reveal>
@@ -57,12 +53,21 @@ export function About() {
         </h2>
         <div className="content">
           <p className="about-lead">{intro[0]}</p>
-          <p className="about-rule">{intro[1]}</p>
+          {intro[1] && <p className="about-rule">{intro[1]}</p>}
           <dl className="skills" aria-label="Skills">
-            {skills.map(([k, v]) => (
+            {skills.map(([k, v, href]) => (
               <div key={k}>
                 <dt className="label">{k}</dt>
-                <dd>{v}</dd>
+                <dd>
+                  {href ? (
+                    <a className="link" href={href} target="_blank" rel="noopener noreferrer">
+                      {v}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                  ) : (
+                    v
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -87,7 +92,7 @@ export function Contact() {
           <h2 className="h2 contact__title" id="contact-title">
             Hiring for DevOps, SRE or cloud infrastructure? I’d like to hear about it.
           </h2>
-          <p className="lead contact__avail">Available for {person.availability.replace('Summer', 'summer')}.</p>
+          <p className="lead contact__avail">Available for {person.availability.replace('Full-time', 'full-time')}.</p>
           <ul className="contact__list">
             {contacts.map(([label, text, href]) => (
               <li key={label}>

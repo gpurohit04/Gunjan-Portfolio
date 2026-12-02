@@ -1,4 +1,4 @@
-/* Experience: the internship's results as numbers, education as a compact pair */
+/* Experience: the current role as plain bullets, education as a compact pair */
 .xp-work {
   margin-top: var(--s-7);
   padding-top: var(--s-5);
@@ -22,43 +22,9 @@
   color: var(--ink-3);
 }
 
-.xp-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--col-gap);
-  margin-top: var(--s-6);
-}
-
-.xp-metrics > div {
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--rule-strong);
-}
-
-.xp-metrics dt {
-  font-family: var(--mono);
-  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.xp-metrics > div:first-child dt {
-  color: var(--signal);
-}
-
-.xp-metrics dd {
-  margin: var(--s-2) 0 0;
-  font-size: var(--t-small);
-  color: var(--ink-2);
-  line-height: 1.45;
-  max-width: 24ch;
-}
-
-.xp-note {
+.xp-points {
   margin-top: var(--s-5);
-  font-size: var(--t-small);
+  padding-left: 1.25em;
 }
 
 .xp-edu {
@@ -92,20 +58,13 @@
   color: var(--ink-2);
 }
 
-@media (max-width: 899px) {
-  .xp-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--s-5);
-  }
-}
-
 @media (max-width: 599px) {
   .xp-edu ul {
     grid-template-columns: 1fr;
   }
 }
 
-/* About: one statement, one rule of thumb, then skills as plain text */
+/* About: one statement, then skills as plain text */
 .about-lead {
   font-size: var(--t-h3);
   line-height: 1.3;
